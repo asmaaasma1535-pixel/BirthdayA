@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ede4ff, #f6f2ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Pacifico', cursive;
+}
+
+.container {
+  width: 380px;
+  text-align: center;
+  position: relative;
+}
+
+/* CAT */
+.cat {
+  width: 300px;
+  margin: 0 auto;
+}
+
+.shake {
+  animation: shake 0.6s ease-in-out;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  50% { transform: rotate(-5deg); }
+  75% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 24px;
+  font-size: 20px;
+  border: none;
+  border-radius: 25px;
+  background: #b79cff;
+  color: white;
+  cursor: pointer;
+}
+
+.text {
+  margin-top: 20px;
+  font-size: 34px;
+  color: #6a4fbf;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Butterfly */
+.butterfly {
+  position: absolute;
+  right: -30px;
+  top: 80px;
+  width: 50px;
+  opacity: 0;
+  animation: float 3s ease-in-out infinite;
+}
+
+.butterfly.show {
+  opacity: 1;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Proper cute cat SVG -->
+<svg id="cat" class="cat" viewBox="0 0 200 220">
+  <!-- ears -->
+  <polygon points="30,40 70,10 80,50" fill="#f7c7d9"/>
+  <polygon points="170,40 130,10 120,50" fill="#f7c7d9"/>
+  <!-- head -->
+  <circle cx="100" cy="120" r="70" fill="#f7c7d9"/>
+  <!-- eyes -->
+  <circle cx="75" cy="120" r="7" fill="#333"/>
+  <circle cx="125" cy="120" r="7" fill="#333"/>
+  <!-- nose -->
+  <polygon points="100,135 94,145 106,145" fill="#ff9fbf"/>
+  <!-- mouth -->
+  <path d="M100 145 Q90 155 80 150" stroke="#333" stroke-width="3" fill="none"/>
+  <path d="M100 145 Q110 155 120 150" stroke="#333" stroke-width="3" fill="none"/>
+</svg>
+
+<button onclick="celebrate()">Click me ✨</button>
+
+<div id="text" class="text">
+Happy Birthday<br>
+to the prettiest girl 💜<br>
+𝓡𝓲𝓱𝓪𝓶 🎂
+</div>
+
+<!-- butterfly -->
+<svg id="butterfly" class="butterfly" viewBox="0 0 100 100">
+  <path d="M50 50 C20 20, 10 40, 30 60" fill="#caa7ff"/>
+  <path d="M50 50 C80 20, 90 40, 70 60" fill="#caa7ff"/>
+</svg>
+
+</div>
+
+<script>
+function celebrate() {
+  const cat = document.getElementById("cat");
+  const text = document.getElementById("text");
+  const butterfly = document.getElementById("butterfly");
+
+  cat.classList.remove("shake");
+  void cat.offsetWidth;
+  cat.classList.add("shake");
+
+  text.classList.add("show");
+  butterfly.classList.add("show");
+}
+</script>
+
+</body>
+</html>
